@@ -1,0 +1,663 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   THROUGH THE BOOKS — DESIGN TOKENS
+   ----------------------------------------------------------------------------
+   Every colour in the product resolves through these tokens. Values are
+   space-separated RGB channels so Tailwind can apply opacity modifiers.
+
+   Light and dark are independently designed palettes (not inversions):
+   - Light: warm paper surfaces, deep ink text, antique-gold accent.
+   - Dark:  deep blue-black surfaces, warm off-white text, luminous gold.
+   All text/accent pairings meet WCAG 2.2 AA (verified in comments below).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces ------------------------------------------------------------- */
+  --bg-page: 246 242 233;        /* #f6f2e9  app background   */
+  --bg-subtle: 239 233 221;      /* #efe9dd  subtle wells      */
+  --surface: 255 253 248;        /* #fffdf8  cards             */
+  --surface-2: 255 255 255;      /* #ffffff  elevated cards    */
+  --surface-3: 250 246 238;      /* #faf6ee  insets            */
+  --bg-navy: 16 29 53;           /* #101d35  brand dark blocks */
+  --bg-cream: 255 253 248;       /* #fffdf8  cream surfaces    */
+
+  /* Text ----------------------------------------------------------------- */
+  --text-strong: 31 35 44;       /* #1f232c  14.3:1 on bg      */
+  --text-body: 45 49 58;         /* #2d313a  12.2:1 on bg      */
+  --text-muted: 106 101 91;      /* #6a655b  5.2:1 on bg       */
+  --text-faint: 133 127 116;     /* #857f74  decorative only   */
+  --heading: 26 30 38;           /* #1a1e26                     */
+  --text-navy: 16 29 53;         /* dark headings on light      */
+  --cream: 255 253 248;          /* fixed cream token           */
+
+  /* Accent / links ------------------------------------------------------- */
+  --accent: 130 96 40;           /* #826028  solid accent, 5.7:1 vs cream */
+  --accent-hover: 111 82 34;     /* #6f5222                     */
+  --accent-text: 130 96 40;      /* #826028  5.7:1 on card      */
+  --on-accent: 255 253 248;
+  --link: 29 87 156;             /* #1d579c  6.5:1 on bg        */
+  --link-hover: 23 73 132;       /* #174984                     */
+
+  /* Lines / controls ----------------------------------------------------- */
+  --border: 222 215 201;         /* #ded7c9                    */
+  --border-strong: 203 193 175;  /* #cbc1af                    */
+  --input-bg: 255 253 248;
+  --input-border: 154 139 112;   /* #9a8b70  3.3:1 on input    */
+  --placeholder: 122 116 104;    /* #7a7468  4.6:1 on input    */
+  --ring: 130 96 40;
+  --skeleton: 231 224 211;       /* #e7e0d3                    */
+
+  /* Feedback ------------------------------------------------------------- */
+  --success-bg: 240 253 244;
+  --success-border: 187 247 208;
+  --success-text: 21 101 52;     /* #156534  5.9:1 on #f0fdf4 */
+  --danger-bg: 254 242 242;
+  --danger-border: 254 202 202;
+  --danger-text: 153 27 27;      /* #991b1b  6.6:1            */
+  --warning-bg: 255 251 235;
+  --warning-border: 253 230 138;
+  --warning-text: 146 64 14;     /* #92400e  6.8:1            */
+  --info-bg: 239 246 255;
+  --info-border: 191 219 254;
+  --info-text: 29 78 216;        /* #1d4ed8  6.2:1            */
+
+  /* Effects -------------------------------------------------------------- */
+  --selection-bg: 130 96 40;
+  --selection-text: 255 253 248;
+  --scroll-thumb: 199 189 172;
+  --scroll-track: 239 233 221;
+  --shadow: 31 35 44;
+  --overlay: 10 16 28;
+
+  /* Brand scale (warm antique gold) ------------------------------------- */
+  --brand-50: 249 241 226;
+  --brand-100: 243 229 201;
+  --brand-200: 230 210 168;
+  --brand-300: 214 187 135;
+  --brand-400: 166 132 70;
+  --brand-500: 130 96 40;
+  --brand-600: 111 82 34;
+  --brand-700: 92 67 27;
+  --brand-800: 73 53 21;
+  --brand-900: 55 40 16;
+
+  /* Neutral ink scale ---------------------------------------------------- */
+  --ink-50: 246 242 233;
+  --ink-100: 239 233 221;
+  --ink-200: 222 215 201;
+  --ink-300: 203 193 175;
+  --ink-400: 176 168 155;
+  --ink-500: 31 35 44;
+  --ink-600: 71 76 86;
+  --ink-700: 47 53 63;
+  --ink-800: 31 35 44;
+  --ink-900: 20 23 29;
+  --ink-950: 11 13 18;
+
+  /* Native control ring offset follows the surface */
+  --tw-ring-offset-color: rgb(var(--bg-page));
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces ------------------------------------------------------------- */
+  --bg-page: 13 18 27;           /* #0d121b */
+  --bg-subtle: 18 25 36;         /* #121924 */
+  --surface: 22 29 41;           /* #161d29 */
+  --surface-2: 27 35 49;         /* #1b2331 */
+  --surface-3: 32 42 58;         /* #202a3a */
+  --bg-navy: 11 17 28;           /* #0b111c */
+  --bg-cream: 27 35 49;          /* dark card surface */
+
+  /* Text ----------------------------------------------------------------- */
+  --text-strong: 233 228 217;    /* #e9e4d9  14.8:1 on bg */
+  --text-body: 211 206 195;      /* #d3cec3  11.6:1       */
+  --text-muted: 151 146 134;     /* #979286  6.1:1        */
+  --text-faint: 128 124 114;
+  --heading: 241 237 227;        /* #f1ede3               */
+  --text-navy: 245 241 232;      /* light headings        */
+  --text-charcoal: 233 228 217;
+
+  /* Accent / links ------------------------------------------------------- */
+  --accent: 130 96 40;           /* solid accent stays warm bronze */
+  --accent-hover: 111 82 34;
+  --accent-text: 211 178 112;    /* #d3b270  8.4:1 on surface */
+  --link: 126 178 239;           /* #7eb2ef  8.5:1 on bg   */
+  --link-hover: 158 198 246;     /* #9ec6f6                */
+
+  /* Lines / controls ----------------------------------------------------- */
+  --border: 42 52 67;            /* #2a3443               */
+  --border-strong: 60 72 90;     /* #3c485a               */
+  --input-bg: 18 24 35;          /* #121823               */
+  --input-border: 92 109 134;    /* #5c6d86  ~3.4:1       */
+  --placeholder: 140 148 162;    /* #8c94a2               */
+  --ring: 211 178 112;
+  --skeleton: 30 39 53;          /* #1e2735               */
+
+  /* Feedback (dark-tuned, AA on page) ------------------------------------ */
+  --success-bg: 20 45 30;
+  --success-border: 34 84 51;
+  --success-text: 134 239 172;   /* #86efac 13.4:1 */
+  --danger-bg: 51 22 24;
+  --danger-border: 94 39 39;
+  --danger-text: 248 113 113;    /* #f87171  6.8:1  */
+  --warning-bg: 50 39 16;
+  --warning-border: 92 70 24;
+  --warning-text: 251 191 36;    /* #fbbf24 11.2:1  */
+  --info-bg: 20 35 58;
+  --info-border: 38 65 104;
+  --info-text: 96 165 250;       /* #60a5fa  7.4:1  */
+
+  /* Effects -------------------------------------------------------------- */
+  --selection-bg: 211 178 112;
+  --selection-text: 13 18 27;
+  --scroll-thumb: 74 88 110;
+  --scroll-track: 18 25 36;
+  --shadow: 0 0 0;
+  --overlay: 3 6 12;
+
+  /* Brand scale — tinted panels stay warm, text shades brighten ---------- */
+  --brand-50: 43 36 23;
+  --brand-100: 55 46 29;
+  --brand-200: 76 63 39;
+  --brand-300: 190 158 96;
+  --brand-400: 223 192 127;
+  --brand-500: 130 96 40;
+  --brand-600: 111 82 34;
+  --brand-700: 201 165 94;
+  --brand-800: 168 137 76;
+  --brand-900: 92 67 27;
+
+  /* Neutral ink scale ---------------------------------------------------- */
+  --ink-50: 13 18 27;
+  --ink-100: 18 25 36;
+  --ink-200: 42 52 67;
+  --ink-300: 60 72 90;
+  --ink-400: 151 146 134;
+  --ink-500: 233 228 217;
+  --ink-600: 190 184 171;
+  --ink-700: 28 38 52;
+  --ink-800: 42 52 67;
+  --ink-900: 18 25 36;
+  --ink-950: 9 13 20;
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--bg-page));
+    scrollbar-color: rgb(var(--scroll-thumb)) rgb(var(--scroll-track));
+  }
+
+  body {
+    background-color: rgb(var(--bg-page));
+    color: rgb(var(--text-body));
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: rgb(var(--heading));
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  h5 { @apply text-lg md:text-xl; }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background-color: rgb(var(--selection-bg));
+    color: rgb(var(--selection-text));
+  }
+
+  /* Keyboard focus indicator — visible on both themes, never colour-only */
+  :where(a, button, [role="button"], summary):focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--scroll-track)); }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--scroll-thumb));
+    border: 3px solid rgb(var(--scroll-track));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--border-strong)); }
+
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+  .reading-text {
+    font-family: 'Literata', 'Playfair Display', Georgia, serif;
+    line-height: 1.8;
+  }
+
+  /* Smooth theme change without a global transition on every element */
+  @media (prefers-reduced-motion: no-preference) {
+    body,
+    .premium-card,
+    .glass-card,
+    .input-field,
+    .btn-primary,
+    .btn-ghost,
+    .btn-text,
+    .badge,
+    .nav-link,
+    .editorial-divider,
+    input,
+    textarea,
+    select {
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+  }
+}
+
+/* ============================================================================
+   COMPONENTS
+   ========================================================================== */
+
+@layer components {
+  .premium-card {
+    @apply relative overflow-hidden rounded-3xl border transition-all duration-300;
+    border-color: rgb(var(--border) / 0.85);
+    background-color: rgb(var(--surface));
+    box-shadow:
+      0 1px 2px rgb(var(--shadow) / 0.05),
+      0 12px 28px -18px rgb(var(--shadow) / 0.35);
+  }
+  .dark .premium-card {
+    border-color: rgb(var(--border));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.03),
+      0 16px 40px -24px rgb(0 0 0 / 0.9);
+  }
+
+  .glass-card {
+    @apply rounded-3xl border backdrop-blur-md;
+    border-color: rgb(var(--border) / 0.7);
+    background-color: rgb(var(--surface) / 0.82);
+  }
+  .dark .glass-card {
+    border-color: rgb(var(--border) / 0.8);
+    background-color: rgb(var(--surface) / 0.72);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-semibold text-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+    background-color: rgb(var(--accent));
+    color: rgb(var(--on-accent));
+  }
+  .btn-primary:hover {
+    background-color: rgb(var(--accent-hover));
+  }
+  .btn-primary:focus-visible {
+    --tw-ring-color: rgb(var(--ring));
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl border font-medium text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+    border-color: rgb(var(--border-strong));
+    color: rgb(var(--text-body));
+    background-color: transparent;
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--bg-subtle));
+    border-color: rgb(var(--text-muted));
+    color: rgb(var(--text-strong));
+  }
+  .btn-ghost:focus-visible { --tw-ring-color: rgb(var(--ring) / 0.5); }
+
+  .btn-text {
+    @apply inline-flex items-center gap-1.5 font-medium text-sm transition-colors disabled:opacity-50 disabled:pointer-events-none;
+    color: rgb(var(--accent-text));
+  }
+  .btn-text:hover {
+    color: rgb(var(--accent-hover));
+    text-decoration: underline;
+  }
+
+  .input-field {
+    @apply w-full px-6 py-4 rounded-2xl border text-sm transition-all duration-200 focus:outline-none focus:ring-2;
+    background-color: rgb(var(--input-bg));
+    border-color: rgb(var(--input-border) / 0.75);
+    color: rgb(var(--text-strong));
+    --tw-ring-color: rgb(var(--ring) / 0.35);
+  }
+  .input-field::placeholder { color: rgb(var(--placeholder)); }
+  .input-field:focus {
+    border-color: rgb(var(--accent));
+    --tw-ring-color: rgb(var(--ring) / 0.4);
+  }
+
+  .skeleton { @apply animate-pulse rounded-xl h-full; background-color: rgb(var(--skeleton)); }
+  .skeleton-text { @apply animate-pulse rounded-lg h-4 mb-3; background-color: rgb(var(--skeleton)); }
+  .skeleton-text-line { @apply animate-pulse rounded-lg h-4; background-color: rgb(var(--skeleton)); }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-medium uppercase tracking-wider transition-colors;
+  }
+  .badge-brand {
+    border-color: rgb(var(--brand-200));
+    background-color: rgb(var(--brand-50));
+    color: rgb(var(--accent-text));
+  }
+  .badge-outline {
+    border-color: rgb(var(--border-strong));
+    background-color: transparent;
+    color: rgb(var(--text-muted));
+  }
+  .badge-success {
+    border-color: rgb(var(--success-border));
+    background-color: rgb(var(--success-bg));
+    color: rgb(var(--success-text));
+  }
+
+  .section-header { @apply mb-10 flex items-center justify-between; }
+  .section-title { @apply serif font-bold mb-2; color: rgb(var(--heading)); }
+  .section-subtitle { @apply text-sm mb-0; color: rgb(var(--text-muted)); }
+
+  .nav-link {
+    @apply flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 border;
+    border-color: transparent;
+    color: rgb(var(--text-muted));
+  }
+  .nav-link:hover {
+    background-color: rgb(var(--brand-50));
+    color: rgb(var(--accent-text));
+  }
+  .nav-link-active {
+    @apply font-semibold shadow-sm;
+    background-color: rgb(var(--accent));
+    color: rgb(var(--on-accent));
+  }
+
+  .editorial-divider {
+    @apply border-t my-12;
+    border-color: rgb(var(--border) / 0.9);
+  }
+
+  /* Toast feedback — tinted surface + AA text in both themes */
+  .toast-success {
+    background-color: rgb(var(--success-bg));
+    border-color: rgb(var(--success-border));
+    color: rgb(var(--success-text));
+  }
+  .toast-error {
+    background-color: rgb(var(--danger-bg));
+    border-color: rgb(var(--danger-border));
+    color: rgb(var(--danger-text));
+  }
+  .toast-info {
+    background-color: rgb(var(--info-bg));
+    border-color: rgb(var(--info-border));
+    color: rgb(var(--info-text));
+  }
+  .toast-warning {
+    background-color: rgb(var(--warning-bg));
+    border-color: rgb(var(--warning-border));
+    color: rgb(var(--warning-text));
+  }
+  .toast-dismiss:hover { background-color: rgb(var(--text-strong) / 0.08); }
+}
+
+/* ============================================================================
+   UTILITIES
+   ========================================================================== */
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+
+  /* Modal scrim — deep navy in light, near-black in dark */
+  .overlay-scrim { background-color: rgb(var(--overlay) / 0.62); }
+
+  /* Ambient lighting / glow effects */
+  .glow-blue { box-shadow: 0 0 24px rgb(var(--link) / 0.14); }
+  .dark .glow-blue { box-shadow: 0 0 30px rgb(var(--link) / 0.20); }
+
+  .glow-gold { box-shadow: 0 0 24px rgb(var(--accent-text) / 0.16); }
+  .dark .glow-gold { box-shadow: 0 0 30px rgb(var(--accent-text) / 0.22); }
+
+  .glow-soft { box-shadow: 0 0 32px rgb(var(--shadow) / 0.08); }
+  .dark .glow-soft { box-shadow: 0 0 36px rgb(0 0 0 / 0.55); }
+
+  /* Radial lighting behind hero typography */
+  .radial-light-blue { position: relative; isolation: isolate; }
+  .radial-light-blue::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background: radial-gradient(700px circle at var(--radial-x, 50%) var(--radial-y, 50%), rgb(var(--link) / 0.10), transparent 45%);
+    pointer-events: none;
+  }
+
+  .radial-light-gold { position: relative; isolation: isolate; }
+  .radial-light-gold::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background: radial-gradient(700px circle at var(--radial-x, 50%) var(--radial-y, 50%), rgb(var(--accent-text) / 0.12), transparent 45%);
+    pointer-events: none;
+  }
+
+  /* Elegant text gradients */
+  .text-gradient-gold {
+    background-image: linear-gradient(135deg, rgb(var(--accent-text)) 0%, rgb(var(--brand-700)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: rgb(var(--accent-text));
+  }
+
+  .text-gradient-navy {
+    background-image: linear-gradient(135deg, rgb(var(--heading)) 0%, rgb(var(--text-muted)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: rgb(var(--heading));
+  }
+
+  .text-gradient-blue {
+    background-image: linear-gradient(135deg, rgb(var(--link)) 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: rgb(var(--link));
+  }
+
+  /* Accent underlines for important labels */
+  .underline-gold {
+    background-image: linear-gradient(to right, rgb(var(--accent-text)), rgb(var(--brand-700)));
+    background-size: 100% 2.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 3px;
+  }
+
+  .underline-blue {
+    background-image: linear-gradient(to right, rgb(var(--link)), #60a5fa);
+    background-size: 100% 2.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 3px;
+  }
+
+  .pill-illuminated {
+    background: rgb(var(--surface) / 0.92);
+    border: 1px solid rgb(var(--accent-text) / 0.45);
+    box-shadow: 0 0 16px rgb(var(--accent-text) / 0.14);
+  }
+  .dark .pill-illuminated {
+    background: rgb(var(--surface) / 0.88);
+    border: 1px solid rgb(var(--accent-text) / 0.4);
+    box-shadow: 0 0 20px rgb(var(--accent-text) / 0.18);
+  }
+
+  .btn-glow { position: relative; isolation: isolate; transition: box-shadow 0.3s ease, transform 0.2s ease; }
+  .btn-glow:hover {
+    box-shadow: 0 0 28px rgb(var(--accent-text) / 0.28), 0 4px 12px rgb(var(--shadow) / 0.12);
+  }
+  .dark .btn-glow:hover {
+    box-shadow: 0 0 32px rgb(var(--accent-text) / 0.3), 0 4px 12px rgb(0 0 0 / 0.4);
+  }
+
+  /* Cinematic homepage motion */
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.8s ease-out forwards; opacity: 0; }
+
+  @keyframes book-page {
+    0%, 100% { transform: rotateY(0deg) translateY(0); }
+    50% { transform: rotateY(2deg) translateY(-4px); }
+  }
+  .animate-book-page { animation: book-page 6s ease-in-out infinite; }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.15); }
+  }
+  .animate-glow-pulse { animation: glow-pulse 5s ease-in-out infinite; }
+
+  @keyframes floatBook {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(2deg); }
+    66% { transform: translateY(10px) rotate(-1deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   FLAT COLOUR NAMES (property-aware)
+   ----------------------------------------------------------------------------
+   Names such as `cream`, `navy`, `brand-500` and `brand-600` are used for more
+   than one property. These rules resolve the *correct* token per property and
+   are intentionally emitted after the utility layer so they win the cascade.
+   `dark:` / `hover:` variants (higher specificity) still override them.
+   ========================================================================== */
+
+/* cream = always-light surface; bg-cream becomes a dark card in dark mode */
+.bg-cream { background-color: rgb(var(--bg-cream)); }
+
+/* navy as text flips to a light heading in dark mode */
+.text-navy { color: rgb(var(--text-navy)); }
+
+/* Brand text shades read as accent text; brand-500/600 as backgrounds stay
+   solid bronze so cream text keeps AA contrast. */
+.text-brand-500,
+.text-brand-600 { color: rgb(var(--accent-text)); }
+
+.hover\:text-brand-500:hover,
+.hover\:text-brand-600:hover { color: rgb(var(--accent-text)); }
+
+.group:hover .group-hover\:text-brand-500,
+.group:hover .group-hover\:text-brand-600 { color: rgb(var(--accent-text)); }
+
+/* Sepia reader palette (only reachable through the in-reader theme control) */
+.text-sepia-text { color: #5c4033; }
+.text-sepia-text\/60 { color: rgba(92, 64, 51, 0.6); }
+.text-sepia-text\/70 { color: rgba(92, 64, 51, 0.7); }
+.text-sepia-text\/80 { color: rgba(92, 64, 51, 0.8); }
+.bg-sepia-text\/10 { background-color: rgba(92, 64, 51, 0.1); }
+.bg-sepia-text\/20 { background-color: rgba(92, 64, 51, 0.2); }
+.bg-sepia-text\/30 { background-color: rgba(92, 64, 51, 0.3); }
+.bg-sepia-text\/40 { background-color: rgba(92, 64, 51, 0.4); }
+.border-sepia-text\/30 { border-color: rgba(92, 64, 51, 0.3); }
+.border-sepia-text\/40 { border-color: rgba(92, 64, 51, 0.4); }
+
+/* ============================================================================
+   READING INTERFACE
+   ----------------------------------------------------------------------------
+   The reader has its own light/dark/sepia choice, independent of the app
+   theme, so its surface and long-form text are pinned per reader theme.
+   ========================================================================== */
+
+.reader-body {
+  color: rgb(var(--text-body));
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.reader-body h1,
+.reader-body h2,
+.reader-body h3,
+.reader-body h4 {
+  color: rgb(var(--heading));
+  line-height: 1.35;
+}
+.reader-body p {
+  color: inherit;
+  margin-bottom: 1.2rem;
+}
+
+.reader-theme-light,
+.reader-light { background-color: #f7f2e9; color: #252222; }
+.reader-light .reader-body { color: #2d313a; }
+.reader-light .reader-body h1,
+.reader-light .reader-body h2,
+.reader-light .reader-body h3,
+.reader-light .reader-body h4 { color: #14181f; }
+
+.reader-theme-dark,
+.reader-dark { background-color: #0a1324; color: #f5f1e8; }
+.reader-dark .reader-body { color: #d8d2c6; }
+.reader-dark .reader-body h1,
+.reader-dark .reader-body h2,
+.reader-dark .reader-body h3,
+.reader-dark .reader-body h4 { color: #f5f1e8; }
+
+.reader-sepia { background-color: #fdf6e3; color: #5c4033; }
+.reader-sepia .reader-body { color: #4a3b2e; }
+.reader-sepia .reader-body h1,
+.reader-sepia .reader-body h2,
+.reader-sepia .reader-body h3,
+.reader-sepia .reader-body h4 { color: #3e2f23; }
